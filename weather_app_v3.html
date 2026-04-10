@@ -1,0 +1,345 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=Syne+Mono&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+.app{font-family:'Syne',sans-serif;padding:1.5rem;border-radius:20px;position:relative;overflow:hidden;min-height:200px;}
+
+.sky{position:absolute;inset:0;z-index:0;background:#0a1628;}
+.stars{position:absolute;inset:0;overflow:hidden;}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0.2;}50%{opacity:1;}}
+
+.aurora{position:absolute;inset:0;overflow:hidden;}
+.aurora-band{position:absolute;border-radius:50%;filter:blur(60px);animation:drift var(--ad,12s) ease-in-out infinite alternate;opacity:0.18;}
+.ab1{width:80%;height:300px;top:-80px;left:-10%;background:#1a6b8a;--ad:14s;}
+.ab2{width:60%;height:250px;top:20px;left:30%;background:#0d4f6e;--ad:10s;}
+.ab3{width:50%;height:200px;top:40px;left:60%;background:#1c3f6e;--ad:16s;}
+.ab4{width:40%;height:180px;top:0;left:10%;background:#113355;--ad:8s;}
+@keyframes drift{0%{transform:translateX(-20px) scaleY(1);}100%{transform:translateX(20px) scaleY(1.1);}}
+
+.cloud-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.cloud{position:absolute;border-radius:50px;background:rgba(255,255,255,0.04);animation:floatCloud linear infinite;}
+.c1{width:220px;height:40px;top:18%;animation-duration:28s;animation-delay:0s;}
+.c2{width:160px;height:30px;top:35%;animation-duration:22s;animation-delay:-8s;}
+.c3{width:280px;height:50px;top:55%;animation-duration:35s;animation-delay:-14s;}
+@keyframes floatCloud{from{transform:translateX(-320px);}to{transform:translateX(110vw);}}
+
+.content{position:relative;z-index:2;}
+
+.search-bar{display:flex;gap:8px;margin-bottom:1.5rem;align-items:center;}
+.search-bar input{flex:1;font-family:'Syne',sans-serif;font-size:14px;background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.15);color:#fff;border-radius:10px;padding:0 14px;height:38px;}
+.search-bar input::placeholder{color:rgba(255,255,255,0.4);}
+.search-bar input:focus{outline:none;border-color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.12);}
+.search-bar button{font-family:'Syne',sans-serif;font-size:13px;padding:0 18px;height:38px;cursor:pointer;white-space:nowrap;font-weight:500;background:rgba(255,255,255,0.12);border:0.5px solid rgba(255,255,255,0.2);color:#fff;border-radius:10px;transition:background 0.2s;}
+.search-bar button:hover{background:rgba(255,255,255,0.2);}
+.unit-toggle{display:flex;gap:3px;}
+.ubtn{font-family:'Syne',sans-serif;font-size:13px;padding:4px 12px;height:38px;border-radius:10px;border:0.5px solid rgba(255,255,255,0.15);background:none;cursor:pointer;color:rgba(255,255,255,0.5);transition:all 0.2s;}
+.ubtn.on{background:rgba(255,255,255,0.15);color:#fff;font-weight:500;}
+
+.hero{border:0.5px solid rgba(255,255,255,0.12);border-radius:16px;background:rgba(255,255,255,0.06);backdrop-filter:blur(12px);padding:1.5rem;margin-bottom:1rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;animation:fadeUp 0.5s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.city-name{font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.02em;}
+.city-date{font-size:12px;color:rgba(255,255,255,0.5);margin-top:3px;font-family:'Syne Mono',monospace;}
+.big-temp{font-size:64px;font-weight:700;color:#fff;line-height:1;margin:12px 0 4px;letter-spacing:-0.04em;}
+.hero-desc{font-size:14px;color:rgba(255,255,255,0.65);text-transform:capitalize;}
+.wx-icon-big{font-size:72px;line-height:1;animation:iconFloat 4s ease-in-out infinite;}
+@keyframes iconFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.meta-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+.pill{background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.12);border-radius:100px;padding:5px 14px;font-size:12px;color:rgba(255,255,255,0.55);}
+.pill span{color:#fff;font-weight:500;}
+
+.section-hd{font-size:10px;font-weight:500;color:rgba(255,255,255,0.35);letter-spacing:0.12em;text-transform:uppercase;margin:1.4rem 0 8px;}
+
+.daily-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:1rem;}
+.dc{background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:14px;padding:10px 5px;text-align:center;cursor:pointer;transition:all 0.2s;animation:fadeUp 0.5s ease both;}
+.dc:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);}
+.dc.active{background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.4);}
+.dc-day{font-size:10px;font-weight:500;color:rgba(255,255,255,0.45);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;}
+.dc-icon{font-size:20px;margin-bottom:5px;}
+.dc-hi{font-size:13px;font-weight:500;color:#fff;}
+.dc-lo{font-size:11px;color:rgba(255,255,255,0.4);margin-top:1px;}
+
+.detail-bar{background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);border-radius:14px;padding:1rem 1.25rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1rem;animation:fadeUp 0.5s ease 0.1s both;}
+.db-label{font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;}
+.db-val{font-size:18px;font-weight:500;color:#fff;}
+.db-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;}
+
+.temp-bar-wrap{background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);border-radius:14px;padding:1rem 1.25rem;margin-bottom:1rem;animation:fadeUp 0.5s ease 0.15s both;}
+.temp-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:7px;}
+.tb-day{font-size:11px;color:rgba(255,255,255,0.45);width:32px;font-weight:500;}
+.tb-lo{font-size:11px;color:rgba(255,255,255,0.4);width:28px;text-align:right;}
+.tb-hi{font-size:11px;color:#fff;font-weight:500;width:28px;}
+.tb-track{flex:1;height:4px;background:rgba(255,255,255,0.1);border-radius:3px;position:relative;}
+.tb-fill{height:100%;border-radius:3px;background:rgba(100,180,255,0.7);position:absolute;transition:all 0.4s ease;}
+
+.email-section{border:0.5px solid rgba(255,255,255,0.12);border-radius:16px;background:rgba(255,255,255,0.06);padding:1.25rem;animation:fadeUp 0.5s ease 0.2s both;}
+.email-hd{display:flex;align-items:center;gap:10px;margin-bottom:1rem;}
+.email-icon{width:30px;height:30px;border-radius:8px;background:rgba(100,180,255,0.2);border:0.5px solid rgba(100,180,255,0.3);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.email-title{font-size:14px;font-weight:500;color:#fff;}
+.email-sub{font-size:12px;color:rgba(255,255,255,0.45);}
+.email-add-row{display:flex;gap:8px;margin-bottom:10px;}
+.email-add-row input{flex:1;font-family:'Syne',sans-serif;font-size:13px;background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.14);color:#fff;border-radius:10px;padding:0 12px;height:36px;}
+.email-add-row input::placeholder{color:rgba(255,255,255,0.3);}
+.email-add-row input:focus{outline:none;border-color:rgba(255,255,255,0.35);}
+.email-add-row button{font-family:'Syne',sans-serif;font-size:12px;padding:0 16px;height:36px;cursor:pointer;white-space:nowrap;background:rgba(100,180,255,0.2);border:0.5px solid rgba(100,180,255,0.3);color:rgba(180,220,255,0.9);border-radius:10px;font-weight:500;transition:all 0.2s;}
+.email-add-row button:hover{background:rgba(100,180,255,0.3);}
+.schedule-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.schedule-row label{font-size:12px;color:rgba(255,255,255,0.45);}
+.sselect{font-family:'Syne',sans-serif;font-size:12px;padding:5px 10px;background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.14);color:#fff;border-radius:8px;cursor:pointer;}
+.sselect option{background:#1a2a3a;color:#fff;}
+.email-list{display:flex;flex-direction:column;gap:5px;}
+.email-tag{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px 12px;animation:fadeUp 0.3s ease both;}
+.email-addr{font-size:12px;color:rgba(200,230,255,0.85);font-family:'Syne Mono',monospace;}
+.email-remove{background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.3);font-size:18px;padding:0 2px;line-height:1;transition:color 0.2s;}
+.email-remove:hover{color:rgba(255,120,100,0.8);}
+.toast{background:rgba(50,180,100,0.15);border:0.5px solid rgba(50,180,100,0.3);border-radius:10px;padding:8px 14px;font-size:12px;color:rgba(100,220,140,0.9);margin-top:8px;display:none;animation:fadeUp 0.3s ease both;}
+.email-err{color:rgba(255,140,120,0.85);font-size:12px;margin-bottom:6px;display:none;}
+.empty-state{font-size:12px;color:rgba(255,255,255,0.3);text-align:center;padding:14px 0;}
+.load-msg{font-size:14px;color:rgba(255,255,255,0.5);padding:1rem 0;}
+.err-card{background:rgba(255,80,80,0.1);border:0.5px solid rgba(255,80,80,0.25);border-radius:10px;padding:10px 14px;font-size:13px;color:rgba(255,150,140,0.9);margin-bottom:1rem;}
+</style>
+
+<h2 class="sr-only">Weather app with animated sky background, 7-day forecast, and daily email subscription.</h2>
+
+<div class="app">
+  <div class="sky">
+    <div class="aurora">
+      <div class="aurora-band ab1"></div>
+      <div class="aurora-band ab2"></div>
+      <div class="aurora-band ab3"></div>
+      <div class="aurora-band ab4"></div>
+    </div>
+    <div class="stars" id="starField"></div>
+    <div class="cloud-layer">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="search-bar">
+      <input type="text" id="cityInput" placeholder="Search city…" value="Kolkata" />
+      <div class="unit-toggle">
+        <button class="ubtn on" id="btnC" onclick="setUnit('C')">°C</button>
+        <button class="ubtn" id="btnF" onclick="setUnit('F')">°F</button>
+      </div>
+      <button onclick="fetchWeather()">Search</button>
+    </div>
+
+    <div id="errCard" class="err-card" style="display:none;"></div>
+    <div id="loadMsg" class="load-msg" style="display:none;">Fetching forecast…</div>
+
+    <div id="out" style="display:none;">
+      <div class="hero">
+        <div>
+          <div class="city-name" id="hCity"></div>
+          <div class="city-date" id="hDate"></div>
+          <div class="big-temp" id="hTemp"></div>
+          <div class="hero-desc" id="hDesc"></div>
+          <div class="meta-pills">
+            <div class="pill">Humidity <span id="hHum"></span></div>
+            <div class="pill">Wind <span id="hWind"></span></div>
+            <div class="pill">Feels like <span id="hFeels"></span></div>
+            <div class="pill">UV <span id="hUV"></span></div>
+          </div>
+        </div>
+        <div class="wx-icon-big" id="hIcon"></div>
+      </div>
+
+      <div class="section-hd">7-day forecast</div>
+      <div class="daily-row" id="dailyRow"></div>
+
+      <div class="section-hd">Day detail — <span id="detailDayName">today</span></div>
+      <div class="detail-bar">
+        <div><div class="db-label">High</div><div class="db-val" id="dHi"></div></div>
+        <div><div class="db-label">Low</div><div class="db-val" id="dLo"></div></div>
+        <div><div class="db-label">Sunrise</div><div class="db-val" id="dSun"></div><div class="db-sub" id="dSunset"></div></div>
+        <div><div class="db-label">Precip</div><div class="db-val" id="dRain"></div><div class="db-sub" id="dRainProb"></div></div>
+      </div>
+
+      <div class="section-hd">Temperature range</div>
+      <div class="temp-bar-wrap" id="tempBars"></div>
+
+      <div class="section-hd">Daily email digest</div>
+      <div class="email-section">
+        <div class="email-hd">
+          <div class="email-icon">✉</div>
+          <div>
+            <div class="email-title">Subscribe to daily weather</div>
+            <div class="email-sub">Morning forecast for <span id="emailCity">this city</span></div>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <label>Send at</label>
+          <select class="sselect" id="scheduleTime">
+            <option value="06:00">6:00 AM</option>
+            <option value="07:00" selected>7:00 AM</option>
+            <option value="08:00">8:00 AM</option>
+            <option value="09:00">9:00 AM</option>
+            <option value="12:00">12:00 PM</option>
+            <option value="18:00">6:00 PM</option>
+          </select>
+          <label>timezone</label>
+          <select class="sselect" id="schedTZ">
+            <option value="IST">IST</option>
+            <option value="UTC">UTC</option>
+            <option value="EST">EST</option>
+            <option value="PST">PST</option>
+            <option value="CET">CET</option>
+          </select>
+        </div>
+        <div class="email-add-row">
+          <input type="email" id="emailInput" placeholder="Enter email address…" />
+          <button onclick="addEmail()">+ Add</button>
+        </div>
+        <div id="emailErr" class="email-err"></div>
+        <div id="emailList" class="email-list"></div>
+        <div id="emailToast" class="toast"></div>
+        <div id="emptyState" class="empty-state">No subscribers yet — add an email above</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WMO={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Rime fog',51:'Light drizzle',53:'Moderate drizzle',55:'Dense drizzle',61:'Slight rain',63:'Moderate rain',65:'Heavy rain',71:'Slight snow',73:'Moderate snow',75:'Heavy snow',77:'Snow grains',80:'Slight showers',81:'Moderate showers',82:'Violent showers',85:'Slight snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunderstorm + hail',99:'Heavy thunderstorm'};
+const ICON={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌦️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',77:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',85:'🌨️',86:'❄️',95:'⛈️',96:'⛈️',99:'⛈️'};
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+let unit='C',wxData=null,selDay=0,emails=[],cityLabel='';
+
+function makeStars(){
+  const sf=document.getElementById('starField');
+  for(let i=0;i<90;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:${Math.random()*0.6+0.1};--d:${(Math.random()*4+2).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s;`;
+    sf.appendChild(s);
+  }
+}
+makeStars();
+
+function toF(c){return Math.round(c*9/5+32);}
+function fmt(c){return unit==='C'?Math.round(c)+'°C':toF(c)+'°F';}
+function fmtS(c){return unit==='C'?Math.round(c)+'°':toF(c)+'°';}
+function setUnit(u){unit=u;document.getElementById('btnC').className='ubtn'+(u==='C'?' on':'');document.getElementById('btnF').className='ubtn'+(u==='F'?' on':'');if(wxData)renderAll();}
+
+function parseSunTime(s){if(!s)return'–';const d=new Date(s);return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
+
+async function fetchWeather(){
+  const city=document.getElementById('cityInput').value.trim();
+  if(!city)return;
+  document.getElementById('errCard').style.display='none';
+  document.getElementById('out').style.display='none';
+  document.getElementById('loadMsg').style.display='block';
+  try{
+    const gr=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`);
+    const gd=await gr.json();
+    if(!gd.results||!gd.results.length)throw new Error('City not found. Try another spelling.');
+    const{latitude:lat,longitude:lon,name,country}=gd.results[0];
+    cityLabel=`${name}, ${country}`;
+    const wr=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_sum,precipitation_probability_max&timezone=auto&forecast_days=7`);
+    wxData=await wr.json();
+    selDay=0;
+    renderAll();
+    document.getElementById('loadMsg').style.display='none';
+    document.getElementById('out').style.display='block';
+  }catch(e){
+    document.getElementById('loadMsg').style.display='none';
+    document.getElementById('errCard').textContent=e.message||'Something went wrong.';
+    document.getElementById('errCard').style.display='block';
+  }
+}
+
+function renderAll(){
+  const cur=wxData.current,daily=wxData.daily,now=new Date();
+  document.getElementById('hCity').textContent=cityLabel;
+  document.getElementById('hDate').textContent=DAYS[now.getDay()]+', '+now.getDate()+' '+MONTHS[now.getMonth()]+' '+now.getFullYear();
+  document.getElementById('hTemp').textContent=fmt(cur.temperature_2m);
+  document.getElementById('hDesc').textContent=WMO[cur.weather_code]||'';
+  document.getElementById('hIcon').textContent=ICON[cur.weather_code]||'🌡️';
+  document.getElementById('hHum').textContent=cur.relative_humidity_2m+'%';
+  document.getElementById('hWind').textContent=Math.round(cur.wind_speed_10m)+' km/h';
+  document.getElementById('hFeels').textContent=fmt(cur.apparent_temperature);
+  document.getElementById('hUV').textContent=Math.round(cur.uv_index||0);
+  document.getElementById('emailCity').textContent=cityLabel;
+
+  const row=document.getElementById('dailyRow');
+  row.innerHTML='';
+  const allHi=daily.temperature_2m_max,allLo=daily.temperature_2m_min;
+  const gMin=Math.min(...allLo),gMax=Math.max(...allHi),range=gMax-gMin||1;
+
+  for(let i=0;i<7;i++){
+    const d=new Date(daily.time[i]);
+    const card=document.createElement('div');
+    card.className='dc'+(i===selDay?' active':'');
+    card.style.animationDelay=(i*0.05)+'s';
+    card.innerHTML=`<div class="dc-day">${i===0?'Today':DAYS[d.getDay()]}</div><div class="dc-icon">${ICON[daily.weather_code[i]]||'🌡️'}</div><div class="dc-hi">${fmtS(daily.temperature_2m_max[i])}</div><div class="dc-lo">${fmtS(daily.temperature_2m_min[i])}</div>`;
+    card.onclick=(()=>{const idx=i;return()=>{selDay=idx;renderAll();}})();
+    row.appendChild(card);
+  }
+
+  const sd=selDay,sdate=new Date(daily.time[sd]);
+  document.getElementById('detailDayName').textContent=sd===0?'today':DAYS[sdate.getDay()];
+  document.getElementById('dHi').textContent=fmt(daily.temperature_2m_max[sd]);
+  document.getElementById('dLo').textContent=fmt(daily.temperature_2m_min[sd]);
+  document.getElementById('dSun').textContent=parseSunTime(daily.sunrise[sd]);
+  document.getElementById('dSunset').textContent='Sunset '+parseSunTime(daily.sunset[sd]);
+  document.getElementById('dRain').textContent=(daily.precipitation_sum[sd]||0).toFixed(1)+' mm';
+  document.getElementById('dRainProb').textContent=(daily.precipitation_probability_max[sd]||0)+'% chance';
+
+  const bars=document.getElementById('tempBars');
+  bars.innerHTML='';
+  for(let i=0;i<7;i++){
+    const d=new Date(daily.time[i]);
+    const hi=daily.temperature_2m_max[i],lo=daily.temperature_2m_min[i];
+    const left=((lo-gMin)/range*100).toFixed(1);
+    const width=((hi-lo)/range*100).toFixed(1);
+    const r=document.createElement('div');
+    r.className='temp-bar-row';
+    r.innerHTML=`<div class="tb-day">${i===0?'Today':DAYS[d.getDay()]}</div><div class="tb-lo">${fmtS(lo)}</div><div class="tb-track"><div class="tb-fill" style="left:${left}%;width:${width}%"></div></div><div class="tb-hi">${fmtS(hi)}</div>`;
+    bars.appendChild(r);
+  }
+}
+
+function addEmail(){
+  const val=document.getElementById('emailInput').value.trim();
+  const err=document.getElementById('emailErr');
+  err.style.display='none';
+  if(!val){err.textContent='Please enter an email address.';err.style.display='block';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){err.textContent="That doesn't look like a valid email.";err.style.display='block';return;}
+  if(emails.includes(val)){err.textContent='Already subscribed.';err.style.display='block';return;}
+  emails.push(val);
+  document.getElementById('emailInput').value='';
+  renderEmails();
+  showToast('✓ '+val+' subscribed! (connect a backend to send real emails)');
+}
+
+function removeEmail(addr){emails=emails.filter(e=>e!==addr);renderEmails();}
+
+function renderEmails(){
+  const list=document.getElementById('emailList'),empty=document.getElementById('emptyState');
+  list.innerHTML='';
+  if(!emails.length){empty.style.display='block';return;}
+  empty.style.display='none';
+  emails.forEach(addr=>{
+    const tag=document.createElement('div');
+    tag.className='email-tag';
+    tag.innerHTML=`<span class="email-addr">${addr}</span><button class="email-remove" onclick="removeEmail('${addr}')">×</button>`;
+    list.appendChild(tag);
+  });
+}
+
+function showToast(msg){
+  const t=document.getElementById('emailToast');
+  t.textContent=msg;t.style.display='block';
+  setTimeout(()=>{t.style.display='none';},4000);
+}
+
+document.getElementById('cityInput').addEventListener('keydown',e=>{if(e.key==='Enter')fetchWeather();});
+fetchWeather();
+</script>
